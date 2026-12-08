@@ -36,7 +36,7 @@ class TemplateEmailBase(object):
         return self.send(user.email, context=context)
 
 
-    def send(self, to_addresses, from_address=None, context=None, attachments=None, cc=None, bcc=None, headers=None, reply_to=None):
+    def send(self, to_addresses, from_address=None, context=None, attachments=None, cc=None, bcc=None, headers={}, reply_to=None):
         """
         Send an email using EmailMultiAlternatives with text and html.
         :param to_addresses: a string or a list of addresses
@@ -51,7 +51,7 @@ class TemplateEmailBase(object):
         :return:
         """
         email_delivery = 'off'
-        headers = {}
+        # headers = {}
         if hasattr(settings, 'EMAIL_DELIVERY'):        
             email_delivery = settings.EMAIL_DELIVERY
         
