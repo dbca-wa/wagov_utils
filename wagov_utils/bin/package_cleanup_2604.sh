@@ -10,3 +10,4 @@ apt autoremove -y
 
 apt-get clean
 rm -rf /tmp/*
+rm -rf /app/.cache
